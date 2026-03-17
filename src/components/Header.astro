@@ -1,0 +1,59 @@
+---
+import type { Profile } from '../data/resume';
+import KeyValueTable from './KeyValueTable.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+
+const entries = [
+
+  { key: '現住所', value: profile.address },
+  { key: 'GitHub', value: profile.github, href: profile.github },
+];
+---
+
+<header class="header">
+  <h1 class="name">{profile.name}</h1>
+  <p class="name-en">{profile.nameEn}</p>
+  <p class="title">{profile.title}</p>
+  <div class="info-table">
+    <KeyValueTable entries={entries} />
+  </div>
+</header>
+
+<style>
+  .header {
+    text-align: center;
+    padding-bottom: var(--space-xl);
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: var(--space-xl);
+  }
+
+  .name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+
+  .name-en {
+    font-size: 0.95rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  .title {
+    font-size: 1.05rem;
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-bottom: var(--space-md);
+  }
+
+  .info-table {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+</style>

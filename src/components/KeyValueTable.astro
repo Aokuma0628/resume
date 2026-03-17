@@ -1,0 +1,40 @@
+---
+interface Props {
+  entries: { key: string; value: string; href?: string }[];
+}
+
+const { entries } = Astro.props;
+---
+
+<table class="kv-table">
+  <tbody>
+    {entries.map(({ key, value, href }) => (
+      <tr>
+        <th>{key}</th>
+        <td>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{value}</a> : value}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .kv-table th,
+  .kv-table td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+  }
+
+  .kv-table th {
+    background-color: var(--color-section-bg);
+    font-weight: 600;
+    white-space: nowrap;
+    width: 120px;
+  }
+</style>

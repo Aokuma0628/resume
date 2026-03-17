@@ -1,0 +1,91 @@
+---
+import type { Project } from '../data/resume';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<div class="project">
+  <h4 class="project-name">{project.name}</h4>
+  <table class="project-table">
+    <tbody>
+      <tr>
+        <th>期間</th>
+        <td>{project.period}</td>
+      </tr>
+      <tr>
+        <th>職種</th>
+        <td>{project.jobType}</td>
+      </tr>
+      <tr>
+        <th>役割</th>
+        <td>{project.role}</td>
+      </tr>
+      <tr>
+        <th>業務内容</th>
+        <td>{project.description}</td>
+      </tr>
+      <tr>
+        <th>利用技術</th>
+        <td>{project.technologies.join(' / ')}</td>
+      </tr>
+      <tr>
+        <th>担当業務</th>
+        <td>
+          <ul class="responsibilities">
+            {project.responsibilities.map((item) => <li>{item}</li>)}
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .project {
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+  }
+
+  .project-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .project-table th,
+  .project-table td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .project-table th {
+    background-color: var(--color-section-bg);
+    font-weight: 600;
+    white-space: nowrap;
+    width: 120px;
+  }
+
+  .responsibilities {
+    padding-left: var(--space-lg);
+    margin: 0;
+  }
+
+  .responsibilities li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .responsibilities li:last-child {
+    margin-bottom: 0;
+  }
+</style>

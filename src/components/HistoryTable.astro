@@ -1,0 +1,51 @@
+---
+import type { HistoryEntry } from '../data/resume';
+
+interface Props {
+  entries: HistoryEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<table class="history-table">
+  <thead>
+    <tr>
+      <th>年月</th>
+      <th>経歴</th>
+    </tr>
+  </thead>
+  <tbody>
+    {entries.map(({ date, content }) => (
+      <tr>
+        <td class="date">{date}</td>
+        <td>{content}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .history-table th,
+  .history-table td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+  }
+
+  .history-table th {
+    background-color: var(--color-section-bg);
+    font-weight: 600;
+  }
+
+  .history-table .date {
+    white-space: nowrap;
+    width: 120px;
+  }
+</style>

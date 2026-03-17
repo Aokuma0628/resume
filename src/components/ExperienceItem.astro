@@ -1,0 +1,59 @@
+---
+import type { CompanyExperience } from '../data/resume';
+import ProjectItem from './ProjectItem.astro';
+
+interface Props {
+  experience: CompanyExperience;
+}
+
+const { experience } = Astro.props;
+---
+
+<div class="experience">
+  <div class="experience-header">
+    <div>
+      <h3 class="company">{experience.company}</h3>
+      <p class="position">{experience.position}</p>
+    </div>
+    <span class="period">{experience.period}</span>
+  </div>
+  <div class="projects">
+    {experience.projects.map((project) => <ProjectItem project={project} />)}
+  </div>
+</div>
+
+<style>
+  .experience {
+    margin-bottom: var(--space-xl);
+  }
+
+  .experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .company {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .position {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .period {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .projects {
+    padding-left: var(--space-md);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import type { Qualification } from '../data/resume';
+
+interface Props {
+  qualifications: Qualification[];
+}
+
+const { qualifications } = Astro.props;
+---
+
+<table class="qualification-table">
+  <thead>
+    <tr>
+      <th>資格名</th>
+      <th>取得年月</th>
+    </tr>
+  </thead>
+  <tbody>
+    {qualifications.map(({ name, date }) => (
+      <tr>
+        <td>{name}</td>
+        <td class="date">{date}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .qualification-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .qualification-table th,
+  .qualification-table td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+  }
+
+  .qualification-table th {
+    background-color: var(--color-section-bg);
+    font-weight: 600;
+  }
+
+  .qualification-table .date {
+    white-space: nowrap;
+    width: 120px;
+  }
+</style>

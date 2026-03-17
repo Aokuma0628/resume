@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Section from '../components/Section.astro';
+import SkillTag from '../components/SkillTag.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import HistoryTable from '../components/HistoryTable.astro';
+import QualificationTable from '../components/QualificationTable.astro';
+import { resumeData } from '../data/resume';
+---
+
+<BaseLayout title={`${resumeData.profile.name} - 履歴書`}>
+  <Header profile={resumeData.profile} />
+
+  <Section title="職務要約">
+    <p class="summary">{resumeData.summary}</p>
+  </Section>
+
+  <Section title="学歴・職歴">
+    <HistoryTable entries={resumeData.history} />
+  </Section>
+
+  <Section title="職務経歴">
+    {resumeData.companyExperiences.map((exp) => <ExperienceItem experience={exp} />)}
+  </Section>
+
+  <Section title="テクニカルスキル">
+    {resumeData.skills.map((skill) => <SkillTag skill={skill} />)}
+  </Section>
+
+  <Section title="強み・興味">
+    {resumeData.strengths.map((item) => (
+      <div class="strength-item">
+        <h3>{item.title}</h3>
+        <p>{item.content}</p>
+      </div>
+    ))}
+  </Section>
+
+  <Section title="資格">
+    <QualificationTable qualifications={resumeData.qualifications} />
+  </Section>
+
+  <footer class="footer">
+    <p>最終更新: 2026年3月</p>
+  </footer>
+</BaseLayout>
+
+<style>
+  .summary {
+    font-size: 0.95rem;
+  }
+
+  .strength-item {
+    margin-bottom: var(--space-md);
+  }
+
+  .strength-item h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+
+  .strength-item p {
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    text-align: center;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+</style>
