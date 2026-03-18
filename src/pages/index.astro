@@ -2,33 +2,45 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Section from '../components/Section.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import SkillTag from '../components/SkillTag.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
 import HistoryTable from '../components/HistoryTable.astro';
 import QualificationTable from '../components/QualificationTable.astro';
 import { resumeData } from '../data/resume';
+
+const tocItems = [
+  { id: 'summary', label: '職務要約' },
+  { id: 'history', label: '学歴・職歴' },
+  { id: 'experience', label: '職務経歴' },
+  { id: 'skills', label: 'テクニカルスキル' },
+  { id: 'strengths', label: '強み・興味' },
+  { id: 'qualifications', label: '資格' },
+];
 ---
 
 <BaseLayout title={`${resumeData.profile.name} - 履歴書`}>
   <Header profile={resumeData.profile} />
 
-  <Section title="職務要約">
+  <TableOfContents items={tocItems} />
+
+  <Section title="職務要約" id="summary">
     <p class="summary">{resumeData.summary}</p>
   </Section>
 
-  <Section title="学歴・職歴">
+  <Section title="学歴・職歴" id="history">
     <HistoryTable entries={resumeData.history} />
   </Section>
 
-  <Section title="職務経歴">
+  <Section title="職務経歴" id="experience">
     {resumeData.companyExperiences.map((exp) => <ExperienceItem experience={exp} />)}
   </Section>
 
-  <Section title="テクニカルスキル">
+  <Section title="テクニカルスキル" id="skills">
     {resumeData.skills.map((skill) => <SkillTag skill={skill} />)}
   </Section>
 
-  <Section title="強み・興味">
+  <Section title="強み・興味" id="strengths">
     {resumeData.strengths.map((item) => (
       <div class="strength-item">
         <h3>{item.title}</h3>
@@ -37,7 +49,7 @@ import { resumeData } from '../data/resume';
     ))}
   </Section>
 
-  <Section title="資格">
+  <Section title="資格" id="qualifications">
     <QualificationTable qualifications={resumeData.qualifications} />
   </Section>
 
