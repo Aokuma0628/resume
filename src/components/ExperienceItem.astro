@@ -17,6 +17,7 @@ const { experience } = Astro.props;
     </div>
     <span class="period">{experience.period}</span>
   </div>
+  {experience.note && <p class="note">{experience.note}</p>}
   <div class="projects">
     {experience.projects.map((project) => <ProjectItem project={project} />)}
   </div>
@@ -51,6 +52,12 @@ const { experience } = Astro.props;
     font-size: 0.85rem;
     color: var(--color-muted);
     white-space: nowrap;
+  }
+
+  .note {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-sm);
   }
 
   .projects {
