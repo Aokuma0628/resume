@@ -37,7 +37,7 @@ SkillItem { name: string; experience: string; level: string }
 
 ```typescript
 CompanyExperience { company, period, position: string; projects: Project[] }
-Project { name, period, role, jobType, description: string; technologies: string[]; responsibilities: string[] }
+Project { name, period, role, teamSize, jobType, description: string; technologies: string[]; responsibilities: string[] }
 ```
 
 ### その他
